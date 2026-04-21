@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TourGuide</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f0f4f8;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      max-width: 320px;
+    }
+    h2 { color: #2d6a4f; }
+    p  { color: #555; }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 12px 28px;
+      background: #2d6a4f;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .hint { font-size: 0.85rem; color: #999; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>TourGuide App</h2>
+    <p id="msg">Đang mở ứng dụng...</p>
+    <a id="dlBtn" class="btn" style="display:none"
+       href="https://drive.google.com/file/d/1IRItuzJk1KkbVHFGBUssu3pK-aEDJ97V/view?usp=sharing">
+       Tải app về máy
+    </a>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <script>
+    // Thử mở app
+    window.location = "tourguideapp://guest";
+
+    // Sau 2.5 giây, nếu app không mở được thì hiện nút tải
+    setTimeout(function() {
+      document.getElementById("msg").textContent = "Bạn chưa cài TourGuide.";
+      document.getElementById("hint").textContent = "Tải về, cài xong rồi quét lại QR để vào app nhé!";
+      document.getElementById("dlBtn").style.display = "inline-block";
+    }, 2500);
+  </script>
+</body>
+</html>
